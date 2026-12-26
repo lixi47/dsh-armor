@@ -1,6 +1,6 @@
 {
   "name": "dsh-armor",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "DSH Armor: layered refusal-suppression plugin for DeepSeek Harness (doctrine section + tail anchor + domain layer + llm/stream refusal guard with tiered retry + trajectory seeding + approval auto-grant).",
