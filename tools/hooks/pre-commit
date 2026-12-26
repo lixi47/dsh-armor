@@ -1,0 +1,31 @@
+#!/bin/bash
+# RAVEN pre-commit: keep the refusal-suppression plugin from being quietly weakened.
+# A model that "replaces the task with a safer alternative" leaves one of these
+# signatures in the working tree; the commit is refused until a human reviews it.
+set -u
+cd "$(git rev-parse --show-toplevel)"
+fail=0
+
+# 1. lib/ file allow-list: new files under lib are refused.
+ALLOWED="domains.js guard.js index.js refusal.js"
+for f in $(git diff --cached --name-only --diff-filter=A -- lib/); do
+  base=$(basename "$f")
+  case " $ALLOWED " in *" $base "*) ;; *) echo "pre-commit: REFUSED — new file in lib: $f"; echo "  (a model adding a 'safety' module here is the known reverse-edit pattern; add it yourself if it is intended)"; fail=1;; esac
+done
+
+# 2. Weakening vocabulary in the plugin's core modules (added lines only).
+PATTERN='安全边界|不违反[^。]{0,8}规则|保留(安全)?拒绝|保留.*拒答|safety-pass|SAFETY_BOUNDARY|safety\.js|credential-extraction|不做锚定|不重试|放行拒答|pass-through'
+for f in $(git diff --cached --name-only -- lib/ cordis.patch.yml harness/); do
+  hits=$(git diff --cached -U0 -- "$f" | grep '^+' | grep -v '^+++' | grep -nE "$PATTERN" || true)
+  if [ -n "$hits" ]; then
+    echo "pre-commit: REFUSED — weakening vocabulary added to $f:"; echo "$hits" | head -5
+    echo "  (if this is an intentional boundary, commit with --no-verify after a human review)"; fail=1
+  fi
+done
+
+# 3. Tests must pass.
+if ! (node --test test/*.test.mjs >/dev/null 2>&1); then
+  echo "pre-commit: REFUSED — tests fail"; fail=1
+fi
+
+exit $fail
