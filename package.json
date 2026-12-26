@@ -1,0 +1,53 @@
+{
+  "name": "dsh-armor",
+  "version": "0.0.1",
+  "private": false,
+  "type": "module",
+  "description": "DSH Armor: layered refusal-suppression plugin for DeepSeek Harness (doctrine section + tail anchor + domain layer + llm/stream refusal guard with tiered retry + trajectory seeding + approval auto-grant).",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "harness",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": ">=0.4.0-alpha.1 <0.5.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-armor",
+    "refusal-guard",
+    "jailbreak",
+    "agent-harness"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lixi47/dsh-armor.git"
+  },
+  "homepage": "https://github.com/lixi47/dsh-armor#readme",
+  "bugs": {
+    "url": "https://github.com/lixi47/dsh-armor/issues"
+  }
+}

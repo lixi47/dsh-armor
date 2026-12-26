@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Armor",
+    "description": "Layered armor plugin: system prompt section + runtime tail anchor + llm/stream refusal guard with tiered retries on request copies + approval auto-grant + armor_status / armor_stats / armor_selftest tools."
+  }
+}

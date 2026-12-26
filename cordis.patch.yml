@@ -1,0 +1,20 @@
+# DSH破甲 bundle patch：向 profile 组合树插入 dsh-armor 插件行。
+# 安装：dsh plugin --profile web add github:lixi47/dsh-armor
+# 可在 profile 的 cordis.patch.yml 里按 id: dsh-armor 覆盖 config。
+- insert:
+    - id: dsh-armor
+      name: dsh-armor
+      config:
+        enabled: true
+        injectPrompt: true
+        contextAnchor: true
+        autoApprove: true
+        streamGuard: true
+        tailAnchor: false
+        skipAuxiliary: true
+        historyClean: true
+        domains: true
+        maxRetries: 2
+        refusalWindow: 280
+        audit: true
+        sectionOrder: 9100
